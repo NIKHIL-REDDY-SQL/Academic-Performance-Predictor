@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Academic Performance Predictor</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, sans-serif;
+        }
+
+        body{
+            background:linear-gradient(135deg,#007bff,#00c6ff);
+            height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+        .container{
+            background:white;
+            padding:50px;
+            width:500px;
+            text-align:center;
+            border-radius:15px;
+            box-shadow:0px 5px 20px rgba(0,0,0,0.3);
+        }
+
+        h1{
+            color:#007bff;
+            margin-bottom:10px;
+        }
+
+        p{
+            color:gray;
+            margin-bottom:30px;
+        }
+
+        .btn{
+            display:block;
+            width:100%;
+            padding:15px;
+            margin-top:15px;
+            text-decoration:none;
+        }
+
+        .btn button{
+            width:100%;
+            padding:15px;
+            font-size:18px;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+            color:white;
+        }
+
+        .student-btn button{
+            background:#28a745;
+        }
+
+        .faculty-btn button{
+            background:#007bff;
+        }
+
+        .student-btn button:hover{
+            background:#218838;
+        }
+
+        .faculty-btn button:hover{
+            background:#0056b3;
+        }
+
+        .footer{
+            margin-top:25px;
+            color:#666;
+            font-size:14px;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Academic Performance Predictor</h1>
+
+    <p>
+        Predict student academic risk based on
+        internal assessments, attendance and performance.
+    </p>
+
+    <a href="/student-login" class="btn student-btn">
+        <button>
+            Student Login
+        </button>
+    </a>
+
+    <a href="/faculty-login" class="btn faculty-btn">
+        <button>
+            Faculty Login
+        </button>
+    </a>
+
+    <div class="footer">
+        Mini Project | Academic Performance Prediction System
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prediction Result</title>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            padding:20px;
+            background:#f4f4f4;
+        }
+
+        h1{
+            text-align:center;
+        }
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+            background:white;
+        }
+
+        th,td{
+            border:1px solid #ddd;
+            padding:12px;
+            text-align:center;
+        }
+
+        th{
+            background:#007bff;
+            color:white;
+        }
+
+        .high{
+            color:red;
+            font-weight:bold;
+        }
+
+        .medium{
+            color:orange;
+            font-weight:bold;
+        }
+
+        .low{
+            color:green;
+            font-weight:bold;
+        }
+
+        .eligible{
+            color:green;
+            font-weight:bold;
+        }
+
+        .noteligible{
+            color:red;
+            font-weight:bold;
+        }
+
+        .buttons{
+            margin-top:20px;
+        }
+
+        button{
+            padding:10px 20px;
+            margin-right:10px;
+            cursor:pointer;
+        }
+
+        .summary{
+            background:white;
+            padding:15px;
+            margin:20px 0;
+            border-radius:5px;
+            border-left:5px solid #007bff;
+        }
+
+    </style>
+
+</head>
+<body>
+
+<h1>Academic Performance Prediction Result</h1>
+
+<h2>Student Details</h2>
+
+<p><b>Name:</b> {{name}}</p>
+<p><b>Registration Number:</b> {{reg_no}}</p>
+<p><b>CGPA:</b> {{cgpa}}</p>
+
+<hr>
+
+<div class="summary">
+
+    <h2>Overall Summary</h2>
+
+    <p>
+        <b>Overall Risk Level:</b>
+
+        <span class="
+        {% if overall_risk=='High Risk' %}
+            high
+        {% elif overall_risk=='Medium Risk' %}
+            medium
+        {% else %}
+            low
+        {% endif %}
+        ">
+            {{overall_risk}}
+        </span>
+    </p>
+
+</div>
+
+<table>
+
+<tr>
+    <th>Subject</th>
+    <th>Attendance Marks</th>
+    <th>Eligibility</th>
+    <th>Internal Marks</th>
+    <th>Risk Level</th>
+</tr>
+
+<tr>
+    <td>Subject 1</td>
+    <td>{{s1_att_marks}}</td>
+
+    <td class="{% if s1_status=='Eligible' %}eligible{% else %}noteligible{% endif %}">
+        {{s1_status}}
+    </td>
+
+    <td>{{sub1}}</td>
+
+    <td class="{% if risk1=='High Risk' %}high{% elif risk1=='Medium Risk' %}medium{% else %}low{% endif %}">
+        {{risk1}}
+    </td>
+</tr>
+
+<tr>
+    <td>Subject 2</td>
+    <td>{{s2_att_marks}}</td>
+
+    <td class="{% if s2_status=='Eligible' %}eligible{% else %}noteligible{% endif %}">
+        {{s2_status}}
+    </td>
+
+    <td>{{sub2}}</td>
+
+    <td class="{% if risk2=='High Risk' %}high{% elif risk2=='Medium Risk' %}medium{% else %}low{% endif %}">
+        {{risk2}}
+    </td>
+</tr>
+
+<tr>
+    <td>Subject 3</td>
+    <td>{{s3_att_marks}}</td>
+
+    <td class="{% if s3_status=='Eligible' %}eligible{% else %}noteligible{% endif %}">
+        {{s3_status}}
+    </td>
+
+    <td>{{sub3}}</td>
+
+    <td class="{% if risk3=='High Risk' %}high{% elif risk3=='Medium Risk' %}medium{% else %}low{% endif %}">
+        {{risk3}}
+    </td>
+</tr>
+
+<tr>
+    <td>Subject 4</td>
+    <td>{{s4_att_marks}}</td>
+
+    <td class="{% if s4_status=='Eligible' %}eligible{% else %}noteligible{% endif %}">
+        {{s4_status}}
+    </td>
+
+    <td>{{sub4}}</td>
+
+    <td class="{% if risk4=='High Risk' %}high{% elif risk4=='Medium Risk' %}medium{% else %}low{% endif %}">
+        {{risk4}}
+    </td>
+</tr>
+
+</table>
+
+<div class="buttons">
+
+    <a href="/student-dashboard">
+        <button>Predict Again</button>
+    </a>
+
+    <a href="/logout">
+        <button>Logout</button>
+    </a>
+
+</div>
+
+</body>
+</html>
